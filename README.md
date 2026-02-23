@@ -1,70 +1,110 @@
-# Getting Started with Create React App
+# To-Do List
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Uma aplicação React completa para gerenciar tarefas com interface moderna, utilizando Context API, React Router e localStorage.
 
-## Available Scripts
+## 🎯 Funcionalidades
 
-In the project directory, you can run:
+- ✅ **Adicionar tarefas**: Crie novas tarefas com título e descrição
+- ✅ **Visualizar tarefas**: Veja todas as tarefas em cards bem formatados
+- ✅ **Editar tarefas**: Modifique título e descrição de tarefas existentes
+- ✅ **Excluir tarefas**: Remova tarefas que não precisa mais
+- ✅ **Persistência**: Tarefas são salvas em localStorage e carregadas automaticamente
+- ✅ **Navegação**: Interface com sidebar e múltiplas páginas usando React Router
+- ✅ **Design moderno**: Cards com sombras, cores sofisticadas e layout responsivo
 
-### `npm start`
+## 🚀 Como Executar
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Pré-requisitos
+- Node.js (v14 ou superior)
+- npm ou yarn
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Instalação
 
-### `npm test`
+```bash
+cd to_do_list
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Desenvolvimento
 
-### `npm run build`
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A aplicação abrirá em [http://localhost:3000](http://localhost:3000) e recarregará automaticamente ao fazer alterações.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Build para Produção
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+## 📁 Estrutura do Projeto
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── components/
+│   ├── Nav.jsx           # Navegação (sidebar)
+│   ├── Input.jsx         # Componente input customizado
+│   ├── TaskForm.jsx      # Formulário para adicionar/editar tarefas
+│   ├── TaskList.jsx      # Lista de tarefas em cards
+│   └── Button.jsx        # Componente botão reutilizável
+├── context/
+│   └── TaskContext.jsx   # Context API para gerenciar estado
+├── pages/
+│   ├── Home.jsx          # Página inicial (lista de tarefas)
+│   ├── AddTask.jsx       # Página para adicionar tarefa
+│   └── EditTask.jsx      # Página para editar tarefa
+├── styles.css            # Estilos globais com paleta de cores
+├── App.jsx               # Componente principal com rotas
+└── index.js              # Ponto de entrada
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🛠️ Tecnologias Utilizadas
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **React 19.2.4**: Biblioteca para UI
+- **React Router DOM**: Navegação entre páginas
+- **Context API**: Gerenciamento de estado global
+- **Hooks**: useState e useEffect para gerenciar estado e efeitos
+- **CSS3**: Estilos com sistema de cores variáveis
+- **localStorage**: Persistência de dados entre sessões
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📋 Componentes Principais
 
-## Learn More
+### `TaskContext`
+Gerencia estado global das tarefas:
+- `tasks`: lista de tarefas armazenadas
+- `addTask(task)`: adiciona nova tarefa
+- `removeTask(id)`: remove tarefa por ID
+- `editTask(updatedTask)`: atualiza tarefa existente
+- Sincroniza automaticamente com localStorage
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### `Home`
+Página principal que exibe:
+- Lista de tarefas em cards
+- Botão para adicionar nova tarefa
+- Opções de editar e excluir para cada tarefa
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### `AddTask` / `EditTask`
+Páginas com formulário para:
+- Entrada de título (obrigatório)
+- Entrada de descrição (opcional)
+- Navegação de volta à Home após salvar
 
-### Code Splitting
+### `TaskList`
+Componente que renderiza:
+- Cards com título e descrição
+- Botões de editar e excluir
+- Mensagem quando lista está vazia
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 💾 Persistência
 
-### Analyzing the Bundle Size
+Todas as tarefas são salvas em localStorage sob a chave `tasks`. Ao recarregar a página, as tarefas são carregadas automaticamente do storage.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📱 Responsividade
 
-### Making a Progressive Web App
+Layout adaptável com:
+- Sidebar fixa para navegação
+- Grid responsivo para cards de tarefas
+- Interface otimizada para desktop e tablets
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
