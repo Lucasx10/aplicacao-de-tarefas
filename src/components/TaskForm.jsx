@@ -17,7 +17,11 @@ const TaskForm = ({ onSubmit, initial = null }) => {
     if (!title.trim()) {
         return;
     }
-    onSubmit({ title: title.trim(), description: description.trim() });
+    const payload = { title: title.trim(), description: description.trim() };
+    if (initial && initial.id !== undefined) {
+      payload.id = initial.id;
+    }
+    onSubmit(payload);
   };
 
   return (
